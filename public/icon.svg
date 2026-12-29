@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="LEVEL UP">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a5b4fc" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <circle cx="256" cy="240" r="128" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="24" />
+  <path d="M256 112 A128 128 0 1 1 146 306" fill="none" stroke="url(#accent)" stroke-width="24" stroke-linecap="round" />
+  <text x="256" y="256" text-anchor="middle" dominant-baseline="central" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="78" font-weight="800" fill="#ffffff" letter-spacing="-2">27</text>
+  <text x="256" y="424" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="38" font-weight="700" fill="rgba(224,231,255,0.92)" letter-spacing="6">LEVEL UP</text>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "name": "2027 — MY YEAR",
+  "description": "Personal life tracker combining daily tasks, habits, reminders, gym workouts, goals, journal reflections, and productivity analytics for 2027.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

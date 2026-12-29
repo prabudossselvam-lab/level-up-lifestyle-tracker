@@ -1,0 +1,405 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --ease-out-quint: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Life OS Accent Tokens */
+    --lifeos-cyan: #22d3ee;
+    --lifeos-sky: #38bdf8;
+    --lifeos-violet: #818cf8;
+    --lifeos-purple: #a855f7;
+    --lifeos-pink: #ec4899;
+    --lifeos-emerald: #34d399;
+    --lifeos-amber: #fb923c;
+  }
+
+  html {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 200ms var(--ease-out-quint), color 200ms var(--ease-out-quint);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  button, a, select, input, textarea {
+    transition-timing-function: var(--ease-out-quint);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid rgb(34 211 238 / 0.65);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(99 102 241 / 0.28);
+    border-radius: 9999px;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: rgb(56 189 248 / 0.24);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(56 189 248 / 0.45);
+  }
+}
+
+/* =========================================================
+   Life OS Obsidian + Cyan/Violet/Magenta Design System
+   Dual-theme aware via .dark selector — zero !important hacks
+   ========================================================= */
+
+.lifeos-canvas {
+  background-color: #f3f6fc;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 10% 0%, rgb(34 211 238 / 0.11), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 92% 4%, rgb(236 72 153 / 0.08), transparent 60%),
+    linear-gradient(to right, rgb(99 102 241 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(99 102 241 / 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+.dark .lifeos-canvas {
+  background-color: #07090f;
+  background-image:
+    radial-gradient(ellipse 58% 42% at 12% 0%, rgb(34 211 238 / 0.12), transparent 58%),
+    radial-gradient(ellipse 54% 40% at 88% 2%, rgb(236 72 153 / 0.11), transparent 58%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgb(99 102 241 / 0.08), transparent 60%),
+    linear-gradient(to right, rgb(56 189 248 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(168 85 247 / 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+/* Luminous gradient-border glass panels */
+.lifeos-card,
+.lifeos-card-cyan,
+.lifeos-card-violet,
+.lifeos-card-pink,
+.lifeos-card-emerald,
+.lifeos-card-amber,
+.lifeos-card-note {
+  position: relative;
+  border-radius: 1.25rem;
+  background-color: rgb(255 255 255 / 0.88);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgb(203 213 225 / 0.85);
+  box-shadow: 0 8px 28px -12px rgb(15 23 42 / 0.08);
+  transition: border-color 220ms var(--ease-out-quint), box-shadow 220ms var(--ease-out-quint), transform 220ms var(--ease-out-quint);
+}
+
+.dark .lifeos-card,
+.dark .lifeos-card-cyan,
+.dark .lifeos-card-violet,
+.dark .lifeos-card-pink,
+.dark .lifeos-card-emerald,
+.dark .lifeos-card-amber {
+  background-color: rgb(14 18 31 / 0.84);
+  backdrop-filter: blur(16px);
+  border-color: rgb(56 189 248 / 0.24);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.05),
+    0 14px 36px -14px rgb(0 0 0 / 0.72);
+}
+
+.lifeos-card-cyan {
+  border-color: rgb(6 182 212 / 0.34);
+  box-shadow: 0 8px 26px -12px rgb(6 182 212 / 0.2);
+}
+.dark .lifeos-card-cyan {
+  border-color: rgb(34 211 238 / 0.42);
+  box-shadow:
+    inset 0 1px 0 0 rgb(34 211 238 / 0.16),
+    0 0 26px -10px rgb(34 211 238 / 0.28),
+    0 14px 36px -14px rgb(0 0 0 / 0.75);
+}
+
+.lifeos-card-violet {
+  border-color: rgb(129 140 248 / 0.34);
+  box-shadow: 0 8px 26px -12px rgb(99 102 241 / 0.18);
+}
+.dark .lifeos-card-violet {
+  border-color: rgb(168 85 247 / 0.42);
+  box-shadow:
+    inset 0 1px 0 0 rgb(168 85 247 / 0.16),
+    0 0 26px -10px rgb(168 85 247 / 0.28),
+    0 14px 36px -14px rgb(0 0 0 / 0.75);
+}
+
+.lifeos-card-pink {
+  border-color: rgb(236 72 153 / 0.32);
+  box-shadow: 0 8px 26px -12px rgb(236 72 153 / 0.18);
+}
+.dark .lifeos-card-pink {
+  border-color: rgb(236 72 153 / 0.44);
+  box-shadow:
+    inset 0 1px 0 0 rgb(236 72 153 / 0.16),
+    0 0 26px -10px rgb(236 72 153 / 0.28),
+    0 14px 36px -14px rgb(0 0 0 / 0.75);
+}
+
+.lifeos-card-emerald {
+  border-color: rgb(16 185 129 / 0.32);
+  box-shadow: 0 8px 26px -12px rgb(16 185 129 / 0.18);
+}
+.dark .lifeos-card-emerald {
+  border-color: rgb(52 211 153 / 0.38);
+  box-shadow:
+    inset 0 1px 0 0 rgb(52 211 153 / 0.14),
+    0 0 24px -10px rgb(52 211 153 / 0.24),
+    0 14px 36px -14px rgb(0 0 0 / 0.75);
+}
+
+.lifeos-card-amber {
+  border-color: rgb(249 115 22 / 0.32);
+  box-shadow: 0 8px 26px -12px rgb(249 115 22 / 0.18);
+}
+.dark .lifeos-card-amber {
+  border-color: rgb(251 146 60 / 0.42);
+  box-shadow:
+    inset 0 1px 0 0 rgb(251 146 60 / 0.14),
+    0 0 24px -10px rgb(251 146 60 / 0.24),
+    0 14px 36px -14px rgb(0 0 0 / 0.75);
+}
+
+.lifeos-card-note {
+  background: linear-gradient(145deg, rgb(253 242 248 / 0.96), rgb(245 243 255 / 0.92));
+  border-color: rgb(236 72 153 / 0.35);
+  box-shadow: 0 8px 26px -12px rgb(236 72 153 / 0.18);
+}
+.dark .lifeos-card-note {
+  background: linear-gradient(145deg, rgb(74 20 62 / 0.54), rgb(24 16 42 / 0.88));
+  border-color: rgb(236 72 153 / 0.48);
+  box-shadow:
+    inset 0 1px 0 0 rgb(244 114 182 / 0.22),
+    0 0 30px -10px rgb(236 72 153 / 0.32),
+    0 14px 36px -14px rgb(0 0 0 / 0.78);
+}
+
+/* Luminous text gradient matching the Life OS emblem */
+.lifeos-text-gradient {
+  background: linear-gradient(95deg, #0891b2 0%, #6366f1 48%, #db2777 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .lifeos-text-gradient {
+  background: linear-gradient(95deg, #22d3ee 0%, #818cf8 48%, #ec4899 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Primary action button */
+.lifeos-btn-primary {
+  background: linear-gradient(100deg, #0891b2 0%, #4f46e5 52%, #db2777 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 18px -6px rgb(79 70 229 / 0.48);
+  transition: filter 180ms var(--ease-out-quint), transform 140ms var(--ease-out-quint), box-shadow 180ms var(--ease-out-quint);
+}
+.lifeos-btn-primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 8px 24px -6px rgb(236 72 153 / 0.45);
+}
+.lifeos-btn-primary:active {
+  transform: scale(0.98);
+}
+.dark .lifeos-btn-primary {
+  background: linear-gradient(100deg, #06b6d4 0%, #6366f1 52%, #ec4899 100%);
+  box-shadow: 0 6px 22px -6px rgb(34 211 238 / 0.42);
+}
+
+/* Subtle digital clock glow in dark mode */
+.dark .lifeos-clock-glow {
+  text-shadow: 0 0 18px rgb(34 211 238 / 0.55);
+}
+
+/* Luminous glass header/sidebar surfaces */
+.lifeos-chrome {
+  background-color: rgb(255 255 255 / 0.88);
+  backdrop-filter: blur(16px);
+  border-color: rgb(203 213 225 / 0.8);
+}
+.dark .lifeos-chrome {
+  background-color: rgb(10 13 24 / 0.86);
+  backdrop-filter: blur(18px);
+  border-color: rgb(56 189 248 / 0.16);
+}
+
+/* Neon gradient progress bars */
+.lifeos-bar-cyan {
+  background: linear-gradient(90deg, #06b6d4 0%, #3b82f6 55%, #818cf8 100%);
+}
+.lifeos-bar-emerald {
+  background: linear-gradient(90deg, #10b981 0%, #22d3ee 100%);
+}
+.lifeos-bar-pink {
+  background: linear-gradient(90deg, #fb923c 0%, #ec4899 100%);
+}
+.lifeos-bar-violet {
+  background: linear-gradient(90deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+}
+
+/* Card label header */
+.lifeos-section-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.pb-safe {
+  padding-bottom: max(0.25rem, env(safe-area-inset-bottom));
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalSurface {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes checkPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 220ms var(--ease-out-quint) both;
+}
+
+.animate-modal-backdrop {
+  animation: modalBackdrop 160ms var(--ease-out-quint) both;
+}
+
+.animate-modal-surface {
+  animation: modalSurface 200ms var(--ease-out-quint) both;
+}
+
+.animate-check-pop {
+  animation: checkPop 220ms var(--ease-out-quint);
+}
+
+.animate-toast-in {
+  animation: toastIn 200ms var(--ease-out-quint) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html, body, .lifeos-canvas, .dark .lifeos-canvas {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+  }
+  aside, header, nav[aria-label="Mobile quick navigation"], .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .lg\:pl-64 {
+    padding-left: 0 !important;
+  }
+  .print-card,
+  .lifeos-card,
+  .lifeos-card-cyan,
+  .lifeos-card-violet,
+  .lifeos-card-pink,
+  .lifeos-card-emerald,
+  .lifeos-card-amber,
+  .lifeos-card-note {
+    break-inside: avoid;
+    border-color: #cbd5e1 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  .lifeos-text-gradient,
+  .dark .lifeos-text-gradient {
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    color: #0f172a !important;
+  }
+}
